@@ -30,7 +30,7 @@ const caption = (t) =>
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 60, after: 200 },
     children: [new TextRun({ text: t, italics: true, size: 18, color: "555555" })] });
 const fig = (file, wpx, hpx) => {
-  const w = 600, h = Math.round((hpx / wpx) * w);
+  const w = file.startsWith("1_") ? 600 : 540, h = Math.round((hpx / wpx) * w);
   return new Paragraph({ alignment: AlignmentType.CENTER, keepNext: true, spacing: { before: 120 },
     children: [new ImageRun({ type: "png", data: G(file), transformation: { width: w, height: h } })] });
 };
@@ -92,8 +92,8 @@ const children = [
   bullet([b("Aynı ön yük için gerekli tork (Tuflok): "), "T + yama direnci. Yama direnci, aynı numunedeki ön torksuz Tuflok breakaway ortalamasıdır. Bu yaklaşım, Tuflok breakaway değerinin ön yükten gelen kısım ile yamanın kendi direncinin toplamı olduğunu varsayar."]),
 
   h1("4. Sonuçlar"),
-  fig("1_breakaway_vs_tork.png", 2600, 920),
-  caption("Şekil 1. Sıkma torku – breakaway. Loctite noktaları kaplamasızın üstünde, Tuflok noktaları çoğunlukla altındadır."),
+  fig("1_breakaway_vs_tork.png", 2200, 720),
+  caption("Şekil 1. Sıkma torku – breakaway (kesikli çizgi: B = T). M2 numune 2 hariç."),
   table([1050, 950, 950, 950, 950, 1350, 1300, 1526],
     ["Numune", "T [Nm]", "k Kaplamasız", "k Loctite", "k Tuflok", "Loctite tork farkı", "Tuflok – aynı breakaway", "Tuflok – aynı ön yük"],
     [
@@ -105,13 +105,13 @@ const children = [
       ["Ortalama**", "", "0,895", "1,071", "0,863", "–%16", "+%4", "+%20"],
     ], { shadeRows: [1] }),
   caption("Tablo 2. Nominal tork seviyesinde sonuçlar. * Şüpheli, ortalamaya dahil değil. ** M2 #2 hariç."),
-  fig("2_gerekli_tork_farki.png", 2000, 960),
-  caption("Şekil 2. Kaplamasız nominal torka göre gerekli tork farkı."),
+  fig("2_gerekli_tork_farki.png", 1500, 760),
+  caption("Şekil 2. Kaplamasız nominal torka göre gerekli tork farkı (%). M2 için yama direnci ölçülmediğinden ön yük bazlı değer yoktur."),
   p("Yüksek tork seviyesinde de Tuflok için aynı breakaway farkı küçüktür (M2 +%1, M2.5 +%10, M3 –%3 / +%4). Yani breakaway bazında Tuflok ile kaplamasız arasındaki fark tork seviyesine göre tutarlı biçimde değişmemektedir."),
 
   h1("5. Değerlendirme"),
-  fig("3_tuflok_breakaway_bilesenleri.png", 2000, 1040),
-  caption("Şekil 3. Tuflok breakaway değerinin bileşenleri (nominal tork)."),
+  fig("3_tuflok_breakaway_bilesenleri.png", 1500, 760),
+  caption("Şekil 3. Nominal torkta kaplamasız ve Tuflok breakaway değerleri. Yama direnci: aynı numunenin ön torksuz Tuflok breakaway ortalaması."),
   p([b("Loctite. "), "Sıvı yapıştırıcı sıkma sırasında dişlerde yağlayıcı gibi davranır; torkun neredeyse tamamı ön yüke dönüşür. Kürlendikten sonra ek bir kilitleme direnci ekler. Bu nedenle aynı torkta breakaway kaplamasızdan yüksektir ve ek tork gerekmez."]),
   p([b("Tuflok. "), "Katı yama, sıkma sırasında dönmeye karşı direnç gösterir ve uygulanan torkun bir kısmı bu direnci yenmeye harcanır. Ön yük bu yüzden kaplamasıza göre düşer. Ölçülen breakaway değeri buna rağmen kaplamasıza yakın çıkar, çünkü sökme sırasında yama tekrar direnç gösterir. Örneğin M3 numune 1'de Tuflok breakaway değeri 1,19 Nm, kaplamasız 1,30 Nm'dir. Ancak Tuflok değerinin yaklaşık 0,40 Nm'si yamadan gelir; ön yükten gelen kısım yaklaşık 0,79 Nm'de kalır."]),
   p("Breakaway tek başına bağlantı güvenliği ölçütü olarak kullanılırsa Tuflok'taki ön yük kaybı gözden kaçar. Bu sonuç, Tuflok'un ekstra ön tork ile sıkılması gerektiği yönündeki ön değerlendirmeyi destekler; fark boyut büyüdükçe artmaktadır."),
